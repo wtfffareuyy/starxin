@@ -1,0 +1,119 @@
+/* L'Autobella · foglio di stile
+   I caratteri sono nella cartella fonts/: nessuna richiesta a Google Fonts (GDPR). */
+@font-face{font-family:Fraunces;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/fraunces-400.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/fraunces-400-corsivo.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/fraunces-600.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(../fonts/dm-sans-400.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;font-display:swap;src:url(../fonts/dm-sans-500.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(../fonts/dm-sans-700.woff2) format("woff2")}
+
+:root{--carta:#f3ede2;--carta2:#ebe3d4;--inchiostro:#211d19;--grigio:#6d655c;--rosso:#c23a22;--rosso2:#a92f1a;--riga:#d8cdbb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--carta);color:var(--inchiostro);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.dentro{width:min(1160px,100% - 40px);margin-inline:auto}
+
+/* sfondo: carta con una luce morbida, il canvas 3D sopra */
+.fondo{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 55% at 70% 45%,#faf6ee 0%,var(--carta) 70%)}
+#tela{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+main,footer{position:relative;z-index:2}
+
+/* testata */
+.testata{position:sticky;top:0;z-index:10;background:var(--carta);border-bottom:2px solid var(--inchiostro)}
+.testata .dentro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.marchio{font:600 30px/1 Fraunces,Georgia,serif;letter-spacing:-.02em;text-decoration:none}
+.marchio em{font-style:italic;font-weight:400;color:var(--rosso)}
+.testata nav{display:flex;gap:26px;align-items:center;font-size:15px}
+.testata nav a{text-decoration:none}
+.testata nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.tel{font-weight:700;white-space:nowrap}
+.tel::before{content:"☎ ";font-weight:400}
+
+/* indice a lato: dove sei arrivato */
+#indice{position:fixed;left:max(20px,calc(50vw - 640px));top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:6px;font-size:13px}
+#indice{transition:opacity .3s}#indice.nascosto{opacity:0;pointer-events:none}
+#indice a{text-decoration:none;color:var(--grigio);padding-left:14px;position:relative;transition:color .25s}
+#indice a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:1.5px;background:currentColor;transition:width .25s}
+#indice a.qui{color:var(--inchiostro);font-weight:700}
+#indice a.qui::before{width:10px;background:var(--rosso)}
+
+/* scene dei prodotti */
+.scena{min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.scena .dentro{display:flex}
+.scena.destra .dentro{justify-content:flex-end}
+.testo{max-width:470px;padding-left:120px}
+.scena.destra .testo{padding-left:0}
+.sopra{font-size:15px;color:var(--grigio)}
+h1{font:400 clamp(44px,5.6vw,80px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:12px 0 22px}
+h2{font:400 clamp(36px,4.2vw,58px)/1.04 Fraunces,Georgia,serif;letter-spacing:-.025em;margin:8px 0 18px}
+h1 em,h2 em{color:var(--rosso)}
+.num{font:italic 400 16px Fraunces,Georgia,serif;color:var(--grigio)}
+.azioni{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;align-items:center}
+.bottone{display:inline-block;background:var(--rosso);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:4px;box-shadow:0 3px 0 var(--rosso2);transition:transform .15s,box-shadow .15s}
+.bottone:hover{transform:translateY(1px);box-shadow:0 2px 0 var(--rosso2)}
+.link{font-weight:500;text-underline-offset:4px}
+.stato{display:inline-flex;align-items:center;gap:9px;margin-top:24px;font-size:15px;color:var(--grigio)}
+.stato::before{content:"";width:10px;height:10px;border-radius:50%;background:#b8aa97}
+.stato.aperto{color:var(--inchiostro)}
+.stato.aperto::before{background:#3d9a4f}
+.nota-mano{display:inline-block;margin-top:18px;font:italic 400 16px Fraunces,Georgia,serif;color:var(--rosso);transform:rotate(-1.5deg)}
+.scorri{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:13px;color:var(--grigio)}
+.scorri::after{content:"↓";display:block;text-align:center;animation:giu 1.8s ease-in-out infinite}
+@keyframes giu{50%{transform:translateY(5px)}}
+
+/* entrata dei testi */
+.testo>*,.riveli{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.testo>*:nth-child(2){transition-delay:.06s}.testo>*:nth-child(3){transition-delay:.12s}.testo>*:nth-child(4){transition-delay:.18s}.testo>*:nth-child(5){transition-delay:.24s}
+.dentro-vista>*,.riveli.dentro-vista{opacity:1;transform:none}
+
+/* sezioni normali (senza 3D) */
+.sezione{position:relative;z-index:2;background:var(--carta);border-top:2px solid var(--inchiostro);padding:80px 0}
+.servizi{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.servizi h3{font:600 20px Fraunces,Georgia,serif;margin-bottom:6px}
+.servizi p{font-size:15.5px;color:#4a433c}
+.dove{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:22px}
+td{padding:11px 0;border-bottom:1px solid var(--riga);vertical-align:top}
+td:last-child{text-align:right}
+tr.oggi td{font-weight:700}
+tr.oggi td:first-child::after{content:" · oggi";font-weight:400;color:var(--rosso)}
+.nota{font-size:14px;color:var(--grigio);margin-top:14px}
+address{font-style:normal;font-size:18px;line-height:1.7;margin-top:22px}
+address a{text-underline-offset:4px}
+.riquadro{border:2px solid var(--inchiostro);padding:22px;border-radius:4px;margin-top:22px;background:#fffaf0;font-size:15.5px}
+
+footer{background:var(--carta);border-top:2px solid var(--inchiostro);padding:34px 0 46px;font-size:13.5px;color:var(--grigio);line-height:1.65}
+footer .dentro{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+footer b{color:var(--inchiostro)}
+footer a{text-underline-offset:3px}
+.da-completare{background:#ffe9a8;color:var(--inchiostro);padding:0 4px;border-radius:2px}
+
+dialog{max-width:640px;width:calc(100% - 32px);margin:auto;border:2px solid var(--inchiostro);border-radius:6px;padding:30px 30px 26px;background:var(--carta);color:var(--inchiostro)}
+dialog::backdrop{background:rgba(33,29,25,.55)}
+dialog h2{font-size:30px;margin:0 0 12px}
+dialog h3{font:600 17px Fraunces,Georgia,serif;margin:16px 0 4px}
+dialog p,dialog li{font-size:14.5px;line-height:1.6}
+dialog ul{padding-left:18px}
+dialog button{margin-top:22px;font:700 15px "DM Sans",sans-serif;background:var(--inchiostro);color:var(--carta);border:0;border-radius:3px;padding:10px 18px;cursor:pointer}
+
+/* senza 3D (browser vecchi): resta una pagina normale */
+.senza3d .scena{min-height:auto;padding:60px 0}
+.senza3d #indice{display:none}
+
+@media (max-width:1560px){#indice{display:none}}@media (max-width:1200px){.testo{padding-left:0}}
+@media (max-width:900px){
+  .testata nav a:not(.tel){display:none}
+  /* telefono: il prodotto sta in alto, il testo sotto su un foglio */
+  .scena{align-items:flex-end;padding-bottom:5vh}
+  .scena .dentro,.scena.destra .dentro{justify-content:flex-start}
+  .testo,.scena.destra .testo{max-width:none;background:rgba(243,237,226,.93);border:2px solid var(--inchiostro);border-radius:6px;padding:20px 20px 22px}
+  .scena:first-of-type .testo{background:none;border:0;padding:0}
+  .scena:first-of-type{align-items:flex-start;padding-top:28px}
+  .scorri{display:none}
+  h1{font-size:clamp(38px,10.5vw,54px)}
+  .servizi,.dove,footer .dentro{grid-template-columns:1fr;gap:28px}
+  .sezione{padding:56px 0}
+}
+@media (max-width:900px) and (min-height:560px){.scena:first-of-type{min-height:100svh}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.testo>*,.riveli{opacity:1;transform:none;transition:none}.scorri::after{animation:none}}
